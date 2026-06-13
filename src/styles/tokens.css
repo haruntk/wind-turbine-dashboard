@@ -1,0 +1,75 @@
+/* ============================================================================
+   WindGuard design tokens — see docs/design-system.md
+   Dark is the primary theme (control-room default); light is full-fidelity.
+   ========================================================================== */
+
+:root {
+  /* type */
+  --font-ui: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* spacing (4px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  --radius: 2px;
+  --radius-lg: 4px;
+
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --rail-w: 220px;
+  --rail-w-collapsed: 64px;
+  --topbar-h: 56px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-raised: #101a2d;
+  --bg-inset: #0d1526;
+  --border: #1e2a40;
+  --border-strong: #2c3d5c;
+  --text: #e6edf6;
+  --text-dim: #8fa0b8;
+  --text-faint: #5c6b84;
+  --accent: #4fd1e0;
+  --accent-soft: rgba(79, 209, 224, 0.13);
+  --accent-contrast: #06222a;
+  --ok: #3fcf8e;
+  --ok-soft: rgba(63, 207, 142, 0.12);
+  --sev-low: #e8c547;
+  --sev-medium: #f08c3a;
+  --sev-high: #f4564e;
+  --sev-high-soft: rgba(244, 86, 78, 0.14);
+  --danger: #f4564e;
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --bg-raised: #ffffff;
+  --bg-inset: #eaeef2;
+  --border: #d8dee6;
+  --border-strong: #b9c2ce;
+  --text: #16202e;
+  --text-dim: #5a6878;
+  --text-faint: #8c97a6;
+  --accent: #0e7c8f;
+  --accent-soft: rgba(14, 124, 143, 0.1);
+  --accent-contrast: #ffffff;
+  --ok: #1b9e6a;
+  --ok-soft: rgba(27, 158, 106, 0.12);
+  --sev-low: #a8860b;
+  --sev-medium: #c05e12;
+  --sev-high: #c42d25;
+  --sev-high-soft: rgba(196, 45, 37, 0.12);
+  --danger: #c42d25;
+  --shadow-pop: 0 12px 32px rgba(22, 32, 46, 0.18);
+}

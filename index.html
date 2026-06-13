@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta
+      name="description"
+      content="WindGuard — wind turbine condition monitoring and anomaly intelligence platform"
+    />
+    <title>WindGuard · Turbine Condition Monitor</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / social previews. og:image must be an absolute URL for
+         crawlers — replace the domain after deploying (docs/brand-migration.md). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WindGuard" />
+    <meta property="og:title" content="WindGuard · Turbine Condition Monitor" />
+    <meta
+      property="og:description"
+      content="Condition intelligence for wind turbines — LSTM anomaly detection, threshold telemetry and a live digital twin."
+    />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WindGuard · Turbine Condition Monitor" />
+    <meta
+      name="twitter:description"
+      content="Condition intelligence for wind turbines — LSTM anomaly detection, threshold telemetry and a live digital twin."
+    />
+
+    <script>
+      // Resolve theme before first paint to avoid a flash of the wrong theme.
+      // Reads the WindGuard key, falling back to the legacy VIGIA key once
+      // (full migration happens in src/shared/lib/legacyStorage.ts).
+      (function () {
+        try {
+          var stored = localStorage.getItem('windguard-ui') || localStorage.getItem('vigia-ui');
+          var pref = stored ? JSON.parse(stored).state.theme : null;
+          var theme =
+            pref === 'light' || pref === 'dark'
+              ? pref
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          /* default stays dark */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

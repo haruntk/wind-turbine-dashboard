@@ -1,0 +1,385 @@
+/* ============================================================================
+   Design-system primitives. Instrument-cluster aesthetic: hairline borders,
+   2px radii, no drop shadows on data surfaces.
+   ========================================================================== */
+
+/* ---- Panel ---- */
+.panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+.panel__body {
+  padding: var(--sp-4);
+  min-width: 0;
+}
+.panel__body--flush {
+  padding: 0;
+}
+.panel {
+  transition: border-color var(--dur) var(--ease);
+}
+.panel:hover {
+  border-color: var(--border-strong);
+}
+.panel__code {
+  color: var(--accent);
+  margin-right: 10px;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+}
+
+/* ---- Telemetry block (operational module cell) ---- */
+.telemetry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+.telemetry__value {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.telemetry__unit {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin-left: 4px;
+}
+.telemetry__note {
+  font-size: 0.6875rem;
+  color: var(--text-faint);
+}
+
+/* ---- Button ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent);
+  opacity: 0.88;
+}
+.btn--danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--sev-high-soft);
+  border-color: var(--danger);
+}
+.btn--ghost {
+  border-color: transparent;
+  color: var(--text-dim);
+}
+.btn--sm {
+  padding: 3px 9px;
+  font-size: 0.75rem;
+}
+
+/* ---- Form field ---- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.field__label {
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+.field__input {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 0.875rem;
+  color: var(--text);
+  width: 100%;
+}
+.field__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.field__input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.field__error {
+  font-size: 0.75rem;
+  color: var(--danger);
+}
+
+select.field__input {
+  appearance: auto;
+}
+
+/* ---- Severity badge ---- */
+.sev {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 1px solid;
+}
+.sev--LOW {
+  color: var(--sev-low);
+  border-color: var(--sev-low);
+}
+.sev--MEDIUM {
+  color: var(--sev-medium);
+  border-color: var(--sev-medium);
+}
+.sev--HIGH {
+  color: var(--sev-high);
+  border-color: var(--sev-high);
+}
+.sev--ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+/* ---- Skeleton ---- */
+.skeleton {
+  background: var(--bg-inset);
+  border-radius: var(--radius);
+  animation: skeleton-fade 1.4s var(--ease) infinite alternate;
+}
+@keyframes skeleton-fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- Empty / error states ---- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  text-align: center;
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--text-dim);
+}
+.state__icon {
+  color: var(--text-faint);
+}
+.state__title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.state__hint {
+  font-size: 0.8125rem;
+  max-width: 42ch;
+}
+
+/* ---- Data table ---- */
+.table-wrap {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.table th {
+  text-align: left;
+  padding: 10px var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.table td {
+  padding: 10px var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+.table tbody tr.row--link {
+  cursor: pointer;
+}
+.table tbody tr.row--link:hover {
+  background: var(--accent-soft);
+}
+.table .num {
+  text-align: right;
+}
+
+/* ---- Segmented control ---- */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.segmented__option {
+  background: transparent;
+  border: none;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.segmented__option + .segmented__option {
+  border-left: 1px solid var(--border);
+}
+.segmented__option[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---- Dialog ---- */
+.dialog {
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(440px, calc(100vw - 32px));
+  box-shadow: var(--shadow-pop);
+}
+.dialog::backdrop {
+  background: rgba(4, 8, 16, 0.6);
+  animation: backdrop-in var(--dur) var(--ease);
+}
+.dialog[open] {
+  animation: dialog-in var(--dur) var(--ease);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.dialog__header {
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dialog__body {
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.dialog__footer {
+  padding: var(--sp-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+/* ---- Stat (mono metric) ---- */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.stat__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stat__unit {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin-left: 4px;
+}
+
+/* ---- chart table fallback ---- */
+.chart-fallback summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  padding: var(--sp-2) var(--sp-4);
+}
+
+/* ---- alert banner ---- */
+.banner {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: 0.8125rem;
+  color: var(--text-dim);
+}
+.banner--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--sev-high-soft);
+}
